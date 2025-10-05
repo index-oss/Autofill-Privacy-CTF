@@ -1,0 +1,53 @@
+<Project>
+  <Name>Autofill Privacy CTF</Name>
+  <Summary>A safe, local Capture-The-Flag lab that demonstrates common client-side privacy issues: browser autofill misuse, hidden-field leakage, and weak CAPTCHA patterns. Uses only synthetic data and an isolated Docker sandbox.</Summary>
+  <Goals>
+    <Goal>Educate participants on privacy risks from autofill and hidden inputs</Goal>
+    <Goal>Teach secure fixes and defensive coding</Goal>
+    <Goal>Offer reproducible, sandboxed challenges for CTF scoring</Goal>
+  </Goals>
+  <Challenges>
+    <Challenge id="A" title="Hidden Treasure">
+      <Description>Find a sensitive dummy token stored in a hidden input and submit the flag.</Description>
+      <FlagFormat>FLAG{hidden_token_<id>}</FlagFormat>
+    </Challenge>
+    <Challenge id="B" title="Autofill Misuse">
+      <Description>Demonstrate how improper autocomplete attributes or iframe embedding expose profile fields. Provide PoC using provided test accounts.</Description>
+      <FlagFormat>FLAG{autofill_demo_<username>}</FlagFormat>
+    </Challenge>
+    <Challenge id="C" title="Mock CAPTCHA">
+      <Description>Replace a deliberately weak client-only captcha with a proper server-verified flow and submit the improved verification token as proof.</Description>
+      <FlagFormat>FLAG{captcha_fixed_<id>}</FlagFormat>
+    </Challenge>
+  </Challenges>
+  <Environment>
+    <Sandbox>Dockerized local-only web app (no internet access)</Sandbox>
+    <Data>Synthetic dummy accounts and profiles only</Data>
+    <Deliverables>Proof-of-concept (safe), patch/fix, short writeup</Deliverables>
+  </Environment>
+  <Scoring>
+    <Discovery>20</Discovery>
+    <PoC>30</PoC>
+    <FixAndWriteup>50</FixAndWriteup>
+  </Scoring>
+  <Rules>
+    <Rule>Test only against the provided sandbox and accounts</Rule>
+    <Rule>No scanning or attacking external networks or participants</Rule>
+    <Rule>No real user data</Rule>
+    <Rule>Report findings to organizers; follow disclosure policy</Rule>
+  </Rules>
+  <Mitigations>
+    <Mitigation>Avoid storing secrets in client-side hidden fields</Mitigation>
+    <Mitigation>Use server-side sessions and HttpOnly/Secure cookies</Mitigation>
+    <Mitigation>Validate CAPTCHAs server-side; don't trust client-only checks</Mitigation>
+    <Mitigation>Use CSP and X-Frame-Options to prevent clickjacking/exfiltration</Mitigation>
+  </Mitigations>
+  <Assets>
+    <Docker>vulnerable-lab Dockerfile + seeded data</Docker>
+    <Instructor>Answer keys, flags, hints, grading rubric</Instructor>
+  </Assets>
+  <Contact>
+    <OrganizerEmail>organizer@example.com</OrganizerEmail>
+    <Notes>Keep the lab isolated and legal. Use this project only for education and defense.</Notes>
+  </Contact>
+</Project>
